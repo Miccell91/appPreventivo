@@ -2,21 +2,12 @@
 """
 Bot Preventivo
 
-Funzioni principali
--Funzione aggiungi componenti:
-chiede in input il nome del componente, del prezzo con controllo del valore
-ritorna i valori inseriti.
-
 -Funzione stampa riepilogo
 uso del ciclo for per ottenere il nome ed il prezzo dei componenti per poi sommarlo
 alla fine stampa con formattazione il totale dei dati inseriti nome: prezzo:.
 
--Funzione main
-creazione della list con inserimento input numero componenti con ciclo for per inserirli al suo
-interno, controllo del input inserisci componenti di tipo intero.
-
 """
-"Funzione che prende in input il componente e il prezzo"
+
 
      
 "Funzione per stampare a video il risultato dello scontrino con formattazione"
