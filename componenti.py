@@ -12,6 +12,7 @@ def aggiungi_componente():
 
      while True:
          try:
+             quantità=int(input("inserisci la quantità: "))
              prezzo=float(input("inserisci il prezzo: "))
 
              break
@@ -19,6 +20,7 @@ def aggiungi_componente():
              print("Inserisci un valore valido")
      return {
          "nome_componente" : nome_componente,
+         "quantità" : quantità,
          "prezzo": prezzo
      }
       
