@@ -1,6 +1,7 @@
 
 from componenti import aggiungi_componente
 from stampa import stampa_riepilogo
+from elimina import elimina_componente
 
 """
 BOT PREVENTIVO - Versione CLI
@@ -9,18 +10,21 @@ Descrizione:
 Applicazione da riga di comando per la gestione di un preventivo.
 Permette di inserire componenti con prezzo, visualizzare il riepilogo
 e calcolare il totale complessivo.
+3
 
 Funzionalità:
 - Inserimento componenti (nome + prezzo)
-- Validazione input numerico
+- Validazione input numericogit 
 - Visualizzazione preventivo completo
 - Calcolo totale
+- Elimina componenti nella lista
 - Menu interattivo persistente
 
 Struttura:
 - main(): gestisce il flusso del programma
 - aggiungi_componente(): input e validazione dati
 - stampa_riepilogo(): output e calcolo totale
+- elimina_componente(): input e output 
 
 Note tecniche:
 - Input protetto da ValueError
@@ -36,26 +40,34 @@ def main():
   componenti=[]
   programma_attivo = True
   while programma_attivo:
-   print ("premi 1 per inserire il componente")
-   print ("premi 2 per visualizzare il preventivo")
-   print ("premi 3 per uscire")
+   
    while True:
+     print ("\n")
+     print ("premi 1 per inserire il componente")
+     print ("premi 2 per visualizzare il preventivo")
+     print ("premi 3 per eliminare un elmento dalla lista")
+     print ("premi 4 per uscire")
+     
      try:
         scelta= int(input())
-        if 1 <=  scelta  <= 3:
+        if 1 <=  scelta  <= 4:
           if scelta == 1 :
 
            inserisci_componenti= aggiungi_componente()
            componenti.append(inserisci_componenti)
            
+           
           elif scelta == 2:
-        
            stampa_riepilogo(componenti)
+          
 
           elif scelta == 3:
-         
+           elimina_componente(componenti)
+           
+          elif scelta == 4:
+           
            programma_attivo = False
-           return programma_attivo
+           break
         else:   
          print("valore non consentito")
 

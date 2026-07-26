@@ -1,7 +1,5 @@
 
 """
-Bot Preventivo
-
 Funzioni principali
 -Funzione aggiungi componenti:
 chiede in input il nome del componente, del prezzo con controllo del valore

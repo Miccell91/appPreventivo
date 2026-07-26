@@ -1,7 +1,5 @@
 
 """
-Bot Preventivo
-
 -Funzione stampa riepilogo
 uso del ciclo for per ottenere il nome ed il prezzo dei componenti per poi sommarlo
 alla fine stampa con formattazione il totale dei dati inseriti nome: prezzo:.
