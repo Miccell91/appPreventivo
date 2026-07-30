@@ -2,7 +2,7 @@
 from componenti import aggiungi_componente
 from stampa import stampa_riepilogo
 from elimina import elimina_componente
-
+import time
 """
 BOT PREVENTIVO - Versione CLI
 
@@ -37,7 +37,9 @@ Versione: 1.0
                
 
 def main():
+ 
   componenti=[]
+  
   programma_attivo = True
   while programma_attivo:
    
@@ -52,8 +54,30 @@ def main():
         scelta= int(input())
         if 1 <=  scelta  <= 4:
           if scelta == 1 :
+           nome = input("Inserisci il componente: ")
+           while True:
+             try:
+               quantità = int(input("Inserisci la quantità: "))
+               if quantità > 0:
+                 break
+               else:
+                 print ("La quantità deve essere maggiore di zero")
+             except ValueError:
+              print ("inserisci un valore valido")
+               
+           while True:
+             try:
+               prezzo= float(input("Inserici il prezzo: "))
+               if prezzo > 0:
+                 break
+               else:
+                 print("Inserisci un numero maggiore di zero")
 
-           inserisci_componenti= aggiungi_componente()
+             except ValueError:
+              print ("inserisci un valore valido")     
+
+           
+           inserisci_componenti= aggiungi_componente(nome,quantità,prezzo)
            componenti.append(inserisci_componenti)
            
            
