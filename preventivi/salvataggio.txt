@@ -1,0 +1,1 @@
+[{"nome_componente": "ssd", "quantit\u00e0": 1, "prezzo": 60.0}]

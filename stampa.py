@@ -1,4 +1,4 @@
-from calcolo import calcolo_componenti 
+from calcolo import calcolo_componenti
 import time
 
 """
@@ -15,14 +15,15 @@ alla fine stampa con formattazione il totale dei dati inseriti nome: quantità: 
 def stampa_riepilogo(componenti):
     
     calcolo_totale = 0
-    
+   
     print("\n--- RIEPILOGO COMPONENTI ---\n")
 
+   
 
     for c in componenti:
         print(f"{c["nome_componente"].ljust(10)} {c["quantità"]}  QUANTITA'  {c["prezzo"]}  EURO")
         totale_componente = calcolo_componenti(c["quantità"], c["prezzo"])
-        calcolo_totale += totale_componente
+        calcolo_totale += totale_componente 
         
     
     print("\n----------------------")

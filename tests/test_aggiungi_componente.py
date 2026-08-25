@@ -15,13 +15,13 @@ def test_aggiungi_componente():
                    "quantità" : 2,
                      "prezzo" : 100.0}
     atteso_3 = {"nome_componente" : "CPU", 
-                   "quantità" : 4,
+                   "quantità" : 4.5,
                      "prezzo" : 25.50}
     
 
     risultato = aggiungi_componente("SSD", 2, 2 )
     risultato_2 = aggiungi_componente ("RAM", 2, 100.0)
-    risultato_3 = aggiungi_componente ("CPU", 4, 25.50)
+    risultato_3 = aggiungi_componente ("CPU", 4.5, 25.50)
    
     
      
