@@ -86,8 +86,7 @@ def main():
            
            
           elif scelta == 2:
-           lista_componenti = carica_file()
-           componenti.extend(lista_componenti)
+           
            stampa_riepilogo(componenti)
           
 
@@ -95,7 +94,7 @@ def main():
            elimina_componente(componenti)
            
           elif scelta == 4:
-           salva_testo(componenti)
+           
            
            programma_attivo = False
            break
