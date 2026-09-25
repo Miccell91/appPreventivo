@@ -1,16 +1,23 @@
 import os
 
+"""
+Funzione lista_preventivi:
+legge dalla cartella preventivi i file con estensione .json
+e restituisce i file trovati.
+
+"""
+
 def lista_preventivi():
  lista = os.listdir("preventivi")
  risultato = []
  
  for c in lista:
   
-  if  c.endswith("json"):
+  if  c.endswith(".json"):
    risultato.append(c)
 
  return risultato 
 
 
-  
+ 
   

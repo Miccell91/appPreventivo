@@ -1,9 +1,16 @@
 import json
 
-def carica_file():
-    with open('salvataggio.json', 'r') as file:
+"""
+Funzione carica_file: 
+aggiunge gli elementi della lista salvati in formato json
+
+"""
+
+def carica_file(testo):
+    with open(testo, 'r') as file:
 
        risultato = json.load(fp = file)
 
+       
        return risultato
        
