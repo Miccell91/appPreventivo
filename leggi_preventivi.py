@@ -14,7 +14,7 @@ def lista_preventivi():
  for c in lista:
   
   if  c.endswith(".json"):
-   risultato.append(c)
+   risultato.append(os.path.join("preventivi",c))
 
  return risultato 
 

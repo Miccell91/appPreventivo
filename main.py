@@ -4,6 +4,8 @@ from stampa import stampa_riepilogo
 from elimina import elimina_componente
 from salva import salva_testo
 from carica import carica_file
+from scegli_preventivo import scegli_preventivo
+from leggi_preventivi import lista_preventivi
 import time
 """
 BOT PREVENTIVO - Versione CLI
@@ -52,11 +54,12 @@ def main():
      print ("premi 1 per inserire il componente")
      print ("premi 2 per visualizzare il preventivo")
      print ("premi 3 per eliminare un elmento dalla lista")
-     print ("premi 4 per uscire")
+     print ("premi 4 per caricare i preventivi salvati")
+     print ("premi 5 per uscire")
      
      try:
         scelta= int(input())
-        if 1 <=  scelta  <= 4:
+        if 1 <=  scelta  <= 5:
           if scelta == 1 :
            nome = input("Inserisci il componente: ")
            while True:
@@ -92,21 +95,45 @@ def main():
 
           elif scelta == 3:
            elimina_componente(componenti)
-           
+
           elif scelta == 4:
+            risultato = lista_preventivi()
+            controllo = scegli_preventivo(risultato)
+            while True:
+             if controllo != None:
+              componenti = controllo
+             else:
+               break
+             
+            
            
-           
-           programma_attivo = False
-           break
+          elif scelta == 5:
+           while True:
+            domanda = input(" Vuoi salvare il preventivo? [s/n] ")
+            if domanda == "s":
+             salvataggio_corretto = salva_testo(componenti)
+             if salvataggio_corretto:
+               print ("Salvataggio completato!")
+               programma_attivo = False
+               return programma_attivo
+             else:
+               return
+
+            elif domanda == "n":
+             programma_attivo = False
+             return programma_attivo
+             
+
+            else:
+             print("valore non consentito")
+         
         else:   
          print("valore non consentito")
 
      except  ValueError:
         print ("Errore")
       
-    
-     
- 
+
 if __name__=="__main__":
     main()
 

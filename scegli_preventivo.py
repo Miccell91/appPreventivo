@@ -2,11 +2,14 @@ from carica import carica_file
 
 """
 Funzione scegli_preventivo: 
-- controllo cartella preventivi da risultato della funzione 
-  lista_preventivi, se presenti file json nel caso negativo restituisce errore.
-- stampa file json con numerazione.
-- controllo input indice corretto in caso di errore stampa numero non valido, per altri caratteri errore.
-- ritorna funzione carica_file. 
+- riceve la lista dei file JSON ottenuta da lista_preventivi().
+- controlla se sono presenti file JSON; in caso negativo stampa un messaggio.
+- stampa i file JSON disponibili con numerazione.
+- richiede all'utente l'indice del preventivo da caricare.
+- verifica che l'indice sia compreso nell'intervallo disponibile.
+- in caso di input non numerico gestisce ValueError.
+- passa il file selezionato a carica_file().
+- restituisce il preventivo caricato.
 
 """
 
