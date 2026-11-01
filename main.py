@@ -99,11 +99,11 @@ def main():
           elif scelta == 4:
             risultato = lista_preventivi()
             controllo = scegli_preventivo(risultato)
-            while True:
-             if controllo != None:
+          
+            if controllo != None:
               componenti = controllo
-             else:
-               break
+            else:
+               print("errore")
              
             
            
@@ -111,14 +111,14 @@ def main():
            while True:
             domanda = input(" Vuoi salvare il preventivo? [s/n] ")
             if domanda == "s":
-             salvataggio_corretto = salva_testo(componenti)
+             salvataggio_corretto = salva_testo(componenti, "preventivi")
              if salvataggio_corretto:
                print ("Salvataggio completato!")
                programma_attivo = False
                return programma_attivo
              else:
-               return
-
+               print("Errore durante il salvataggio!!, riprova..")
+               
             elif domanda == "n":
              programma_attivo = False
              return programma_attivo

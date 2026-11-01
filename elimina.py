@@ -30,7 +30,7 @@ def elimina_componente(componenti):
      try:
         numera_componenti= len(componenti)
         selezione=int(input())
-        if 0 <= selezione <= numera_componenti:
+        if 1 <= selezione <= numera_componenti:
          del componenti[selezione-1]
          print(f"{componenti}")
          break

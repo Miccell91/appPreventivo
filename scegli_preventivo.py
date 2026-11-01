@@ -21,8 +21,9 @@ def scegli_preventivo(risultato):
         print ("Nessun file json presente")
         return
 
-    indice = 0
-    for c in risultato:
+    else:
+     indice = 0
+     for c in risultato:
         indice += 1
         print (f"\n{indice}-{c}")
 
