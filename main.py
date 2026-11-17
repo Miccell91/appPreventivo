@@ -22,13 +22,16 @@ Funzionalità:
 - Calcolo totale
 - Elimina componenti nella lista
 - Menu interattivo persistente
-- Salvataggio componenti in file JSON
+- Caricare file in JSON salvati nella cartella preventivi
+- Salvataggio in chiusura, componenti in file JSON
+- Uscita dal programma con controllo errori salvataggio 
 
 Struttura:
 - main(): gestisce il flusso del programma
 - aggiungi_componente(): input e validazione dati
 - stampa_riepilogo(): output e calcolo totale
 - elimina_componente(): input e output 
+- scegli preventivo(): carica i preventivi salvati
 - salva_testo(): genera file JSON
 
 Note tecniche:
@@ -100,10 +103,10 @@ def main():
             risultato = lista_preventivi()
             controllo = scegli_preventivo(risultato)
           
-            if controllo != None:
+            if controllo is not None:
               componenti = controllo
             else:
-               print("errore")
+               print("")
              
             
            
