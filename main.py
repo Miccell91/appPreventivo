@@ -7,6 +7,7 @@ from carica import carica_file
 from scegli_preventivo import scegli_preventivo
 from leggi_preventivi import lista_preventivi
 import time
+from gui import avvia_gui
 """
 BOT PREVENTIVO - Versione CLI
 
@@ -46,6 +47,9 @@ Versione: 1.0
 def main():
  
   componenti=[]
+  avvia_gui(componenti)
+
+  return
   
   programma_attivo = True
   while programma_attivo:
