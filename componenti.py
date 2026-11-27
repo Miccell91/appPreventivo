@@ -1,15 +1,15 @@
 from tkinter import ttk, messagebox
 
-"""
+
+
+def aggiungi_componente(nome_componente: str, quantità: int, prezzo: float):
+  """
 Funzioni principali
 -Funzione aggiungi componenti:
 chiede in input il nome del componente, del prezzo e della quantità
 ritorna i valori inseriti.
 
-"""
-
-def aggiungi_componente(nome_componente: str, quantità: int, prezzo: float):
-     
+"""   
 
   if isinstance(quantità, int):
      

@@ -1,7 +1,12 @@
 from calcolo import calcolo_componenti
 import time
 
-"""
+
+
+     
+
+def stampa_riepilogo(componenti):
+    """
 -Funzione stampa riepilogo
 uso del ciclo for per ottenere il nome, la quantità, il prezzo dei componenti.
 Importata la funzione calcolo_componenti per moltiplicare la quantità per prezzo, successivamente sommata.
@@ -9,10 +14,6 @@ alla fine stampa con formattazione il totale dei dati inseriti nome: quantità: 
 
 """
 
-
-     
-"Funzione per stampare a video il risultato dello scontrino con formattazione"
-def stampa_riepilogo(componenti):
     
     calcolo_totale = 0
    

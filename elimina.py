@@ -1,15 +1,15 @@
 
-"""
+
+
+
+def elimina_componente(componenti):
+    """
 -Funzione elimina componente:
 controllo se sono presenti elementi nella lista
 esito negativo ritorno messaggio lista vuota
 esito positivo stampa messaggio di scelta eliminazione del componente.
 
 """
-
-
-def elimina_componente(componenti):
-
     componenti_presenti=len(componenti)
     
     if componenti_presenti == 0 :

@@ -17,22 +17,14 @@ def salva_testo(componenti: list, nome_catella: str):
 
      
      try:
-       if os.path.exists(f"{nome_catella}"):
-          print ("cartella presente")         
-                 
-       else:
-        print ("cartella non presente")
+       if not os.path.exists(f"{nome_catella}"):
         os.makedirs(f"{nome_catella}", exist_ok= False)
-        print ("cartella creata")
-
+        
        with open(f'{nome_catella}/{nome_file}.json', 'w') as file:
-         json.dump(componenti, file)
-         print ("Il file è stato salvato")
-                  
+         json.dump(componenti, file)       
          return True
        
      except OSError:
-         print ("Errore nel salvataggio")
          return False
 
 

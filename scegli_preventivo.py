@@ -1,6 +1,9 @@
 from carica import carica_file
 
-"""
+
+
+def scegli_preventivo(risultato):
+    """
 Funzione scegli_preventivo: 
 - riceve la lista dei file JSON ottenuta da lista_preventivi().
 - controlla se sono presenti file JSON; in caso negativo stampa un messaggio.
@@ -12,8 +15,6 @@ Funzione scegli_preventivo:
 - restituisce il preventivo caricato.
 
 """
-
-def scegli_preventivo(risultato):
     
     controllo_file = len(risultato)
 
