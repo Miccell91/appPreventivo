@@ -49,10 +49,14 @@ def avvia_gui(componenti: list):
         nome_componente = cattura_nome_componente.get()
         try:
          quantità = int(cattura_quantità.get())
+         if not quantità > 0:
+            raise ValueError("La quantità deve essere maggiore di zero")
          prezzo = float(cattura_prezzo.get())
+         if not prezzo >= 0:
+           raise ValueError("Il prezzo deve essere 0 o maggiore")
         
-        except ValueError:
-         messagebox.showinfo(title="Errore",message="Valore non valido")
+        except ValueError as a:
+         messagebox.showinfo(title="Errore",message=f"{a}")
          return
  
         inserimento = aggiungi_componente(nome_componente,quantità,prezzo)
@@ -126,7 +130,20 @@ def avvia_gui(componenti: list):
         messagebox.showinfo(title="Salvataggio",message="Salvataggio completato")
 
     def gestisci_caricamento():
-      
+     """
+     Descrizione: 
+     Gestione del controllo file tramite chiamata della finestra filename,
+     filtro attivo per soli file json. Attraverso le funzioni carica_file, gestisci_validazione_dati,
+     esegue il controllo e verifica del file aperto, esito positivo aggiunge alla variabile componenti 
+     gli elementi e aggiorna la tabella nella Treeview. Presenza di controlli JSONDecodError e ValueError.
+     
+     Funzioni:
+     - carica_file()
+     - gestisci_validazione_dati()
+     - calcolo_totale_preventivo()
+
+     """
+       
      try:
       controllo_file = filedialog.askopenfilename(filetypes= [("File JSON", "*.json")])
       if not controllo_file.endswith(".json"):
@@ -139,18 +156,24 @@ def avvia_gui(componenti: list):
       for componente in risultato:
         tabella.insert(
           "","end",
-          values= (componente["nome_componente"],componente["quantità"],componente["prezzo"]) )
+          values= (componente["nome_componente"],componente["quantità"],f"{componente["prezzo"]} EURO"))
           
       preventivo.set(f"{calcolo_totale_preventivo(componenti) } Euro")
                     
      except json.JSONDecodeError as e:
       messagebox.showerror(title="Errore",message=f"Errore durante la lettura {e}")
-     except ValueError:
-      messagebox.showerror(title="Errore",message="Valore errato")
-
-     
+     except ValueError as a:
+      messagebox.showerror(title="Errore",message= f"{a}")
 
     def gestisci_validazione_dati(risultato):
+      """
+      Descrizione:
+      Funzione che controlla la validazione dei dati presenti nel file. 
+      - Controllo se è un dizionario.
+      - Controllo se tutte le chiavi sono presenti (nome_componente, quantità, prezzo).
+      - Controllo dei tipi se corrispondono ai valori assegnati.
+
+      """
       sequenza_chiavi = ("nome_componente","quantità","prezzo")
        
       for i in risultato:
@@ -165,11 +188,17 @@ def avvia_gui(componenti: list):
           if not isinstance(i["nome_componente"],str):
              raise ValueError("Il nome del componente non è una stringa")
                   
-          if not isinstance(i["quantità"],int) and not isinstance(i["quantità"],bool):
+          if not isinstance(i["quantità"],int) or isinstance(i["quantità"],bool):
              raise ValueError("La quantità non è un numero intero")
+          
+          if not i["quantità"] > 0:
+             raise ValueError("La quantità deve essere maggiore di zero")
                   
-          if not isinstance(i["prezzo"],(int,float)):
-             raise ValueError("Il prezzo non è un numero intero/float")  
+          if  isinstance(i["prezzo"],bool) or not isinstance (i["prezzo"],(int,float)):
+             raise ValueError("Il prezzo non è un numero intero/float") 
+
+          if not i["prezzo"] >= 0:
+            raise ValueError("il prezzo non può essere negativo")
            
      
     # Impostazione Widget inserimento componenti
